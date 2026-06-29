@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План работ ЛК Дилера — Июль 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --surface-2: #f4f4f5;
+            --border: #e4e4e7;
+            --border-strong: #d4d4d8;
+            --text-primary: #09090b;
+            --text-secondary: #52525b;
+            --text-tertiary: #a1a1aa;
+            --accent: #0066ff;
+            --accent-soft: #eff6ff;
+            --accent-border: #bfdbfe;
+            --success: #10b981;
+            --success-soft: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-soft: #fffbeb;
+            --danger: #ef4444;
+            --danger-soft: #fef2f2;
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.06);
+            --sidebar-w: 280px;
+            --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-w);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--text-primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0 10px;
+            margin-bottom: 8px;
+            margin-top: 4px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-2);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .nav-item svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            stroke-width: 2;
+        }
+
+        .nav-item .week-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-left: auto;
+        }
+
+        .nav-item.active .week-num {
+            color: var(--accent);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .progress-card {
+            background: var(--surface-2);
+            border-radius: var(--radius);
+            padding: 14px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .progress-label span:first-child {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-label span:last-child {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 600ms ease;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin-left: var(--sidebar-w);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 48px 80px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-bottom: 48px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-bottom: 16px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .breadcrumb .sep {
+            color: var(--border-strong);
+        }
+
+        .breadcrumb .current {
+            color: var(--text-secondary);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chip svg {
+            width: 12px;
+            height: 12px;
+            stroke-width: 2;
+        }
+
+        .chip.accent {
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+            color: var(--accent);
+        }
+
+        /* ===== METRICS ===== */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 56px;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            transition: all var(--transition);
+        }
+
+        .metric:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .metric-label svg {
+            width: 14px;
+            height: 14px;
+            stroke-width: 2;
+        }
+
+        .metric-value {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .metric-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            margin-bottom: 56px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== EPICS ===== */
+        .epics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .epic {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .epic:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow);
+            transform: translateY(-1px);
+        }
+
+        .epic-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .epic-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .epic-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke-width: 2;
+        }
+
+        .epic-icon.blue { background: var(--accent-soft); color: var(--accent); }
+        .epic-icon.purple { background: #f5f3ff; color: #7c3aed; }
+        .epic-icon.green { background: var(--success-soft); color: var(--success); }
+        .epic-icon.orange { background: var(--warning-soft); color: var(--warning); }
+
+        .epic-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .epic-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .week {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .week:last-child {
+            margin-bottom: 0;
+        }
+
+        .week::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 8px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 2px solid var(--border-strong);
+            transition: all var(--transition);
+        }
+
+        .week:hover::before {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .week-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+
+        .week:hover .week-card {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow);
+        }
+
+        .week-head {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
+        .week-num-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .week-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .week-dates {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task {
+            padding: 14px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition);
+        }
+
+        .task:last-child {
+            border-bottom: none;
+        }
+
+        .task:hover {
+            background: var(--surface-2);
+        }
+
+        .task-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .tag-int { background: var(--accent-soft); color: var(--accent); }
+        .tag-fe { background: #f5f3ff; color: #7c3aed; }
+        .tag-launch { background: var(--success-soft); color: var(--success); }
+        .tag-ops { background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
+        .tag-qa { background: var(--warning-soft); color: var(--warning); }
+
+        .task-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.55;
+        }
+
+        /* ===== RISKS TABLE ===== */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .risks-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .risks-table thead {
+            background: var(--surface-2);
+        }
+
+        .risks-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .risks-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            color: var(--text-primary);
+        }
+
+        .risks-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .risks-table tr:hover td {
+            background: var(--surface-2);
+        }
+
+        .risk-name {
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .badge.high { background: var(--danger-soft); color: var(--danger); }
+        .badge.high::before { background: var(--danger); }
+        .badge.med { background: var(--warning-soft); color: #b45309; }
+        .badge.med::before { background: var(--warning); }
+        .badge.low { background: var(--success-soft); color: var(--success); }
+        .badge.low::before { background: var(--success); }
+
+        .mitigation {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== DOD ===== */
+        .dod-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .dod-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            gap: 12px;
+            transition: all var(--transition);
+        }
+
+        .dod-item:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow);
+        }
+
+        .dod-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--success-soft);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .dod-check svg {
+            width: 12px;
+            height: 12px;
+            stroke-width: 3;
+        }
+
+        .dod-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .dod-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .footer-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 0 3px var(--success-soft);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                margin-left: 0;
+            }
+            .container {
+                padding: 32px 24px 60px;
+            }
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .epics, .dod-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+            .week-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .risks-table {
+                font-size: 12px;
+            }
+            .risks-table th, .risks-table td {
+                padding: 10px 12px;
+            }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .sidebar { display: none; }
+            .main { margin-left: 0; }
+            .container { padding: 0; max-width: 100%; }
+            .week-card, .epic, .metric, .dod-item, .table-wrap {
+                break-inside: avoid;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">ЛК Дилера</span>
+                <span class="brand-sub">v2.4 · plan/jul-2026</span>
+            </div>
+        </div>
+
+        <div class="nav-label">Разделы</div>
+        <nav class="nav">
+            <a href="#overview" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Обзор
+            </a>
+            <a href="#directions" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Направления
+            </a>
+            <a href="#timeline" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                План по неделям
+            </a>
+            <a href="#risks" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Риски
+            </a>
+            <a href="#dod" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Критерии успеха
+            </a>
+        </nav>
+
+        <div class="nav-label">Недели</div>
+        <nav class="nav">
+            <a href="#week-1" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                Аудит и старт
+                <span class="week-num">W1</span>
+            </a>
+            <a href="#week-2" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Разработка модулей
+                <span class="week-num">W2</span>
+            </a>
+            <a href="#week-3" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Регионы и QA
+                <span class="week-num">W3</span>
+            </a>
+            <a href="#week-4" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                Запуск в Ростове
+                <span class="week-num">W4</span>
+            </a>
+            <a href="#week-5" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Анализ и итоги
+                <span class="week-num">W5</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="progress-card">
+                <div class="progress-label">
+                    <span>Готовность плана</span>
+                    <span>100%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="container">
+            <!-- HERO -->
+            <section class="hero" id="overview">
+                <div class="breadcrumb">
+                    <span>projects</span>
+                    <span class="sep">/</span>
+                    <span>dealer-portal</span>
+                    <span class="sep">/</span>
+                    <span class="current">plan-2026-07</span>
+                </div>
+                <h1>План работ по развитию ЛК Дилера</h1>
+                <p class="hero-sub">
+                    Стабилизация интеграции с 1С, реализация нового функционала для партнеров и запуск пилотной группы в Ростовском регионе.
+                </p>
+                <div class="hero-meta">
+                    <span class="chip accent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Июль 2026
+                    </span>
+                    <span class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        01.07 — 31.07
+                    </span>
+                    <span class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Личный кабинет дилера
+                    </span>
+                    <span class="chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Пилот: Ростов
+                    </span>
+                </div>
+            </section>
+
+            <!-- METRICS -->
+            <section class="metrics">
+                <div class="metric">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+                        Рабочих дней
+                    </div>
+                    <div class="metric-value">23</div>
+                    <div class="metric-hint">июль 2026</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Задач в плане
+                    </div>
+                    <div class="metric-value">18</div>
+                    <div class="metric-hint">4 направления</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Итераций
+                    </div>
+                    <div class="metric-value">5</div>
+                    <div class="metric-hint">недель разработки</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                        Пилотный регион
+                    </div>
+                    <div class="metric-value">RU-ROS</div>
+                    <div class="metric-hint">Ростовская обл.</div>
+                </div>
+            </section>
+
+            <!-- DIRECTIONS -->
+            <section class="section" id="directions">
+                <div class="section-head">
+                    <span class="section-num">01</span>
+                    <h2 class="section-title">Направления работ</h2>
+                    <span class="section-desc">4 эпика</span>
+                </div>
+                <div class="epics">
+                    <div class="epic">
+                        <div class="epic-head">
+                            <div class="epic-icon blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="epic-title">Интеграция и бэкенд</div>
+                        </div>
+                        <div class="epic-desc">Отладка веб-сервисов и обмена с 1С: заказы, цены, остатки, данные контрагентов.</div>
+                    </div>
+                    <div class="epic">
+                        <div class="epic-head">
+                            <div class="epic-icon purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <div class="epic-title">Фронтенд и UX</div>
+                        </div>
+                        <div class="epic-desc">Верстка модулей: региональная специфика, черновики, компании и сотрудники.</div>
+                    </div>
+                    <div class="epic">
+                        <div class="epic-head">
+                            <div class="epic-icon green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                            </div>
+                            <div class="epic-title">Бизнес-запуск</div>
+                        </div>
+                        <div class="epic-desc">Пилотное подключение Ростовского региона и формирование тестовой группы.</div>
+                    </div>
+                    <div class="epic">
+                        <div class="epic-head">
+                            <div class="epic-icon orange">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            </div>
+                            <div class="epic-title">Операционка</div>
+                        </div>
+                        <div class="epic-desc">Поддержка, багфиксинг, консультации пользователей, администрирование.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMELINE -->
+            <section class="section" id="timeline">
+                <div class="section-head">
+                    <span class="section-num">02</span>
+                    <h2 class="section-title">План по неделям</h2>
+                    <span class="section-desc">5 итераций</span>
+                </div>
+
+                <div class="timeline">
+                    <!-- WEEK 1 -->
+                    <div class="week" id="week-1">
+                        <div class="week-card">
+                            <div class="week-head">
+                                <span class="week-num-badge">WEEK 01</span>
+                                <div class="week-title">Аудит интеграции и старт разработки UI</div>
+                                <span class="week-dates">30.06 — 06.07</span>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task">
+                                    <span class="task-tag tag-int">INT</span>
+                                    <span class="task-text">Провести аудит текущего состояния обмена с 1С. Выявить «узкие места» и ошибки в механизмах передачи заказов, цен, остатков и данных контрагентов.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-int">INT</span>
+                                    <span class="task-text">Настройка и отладка API-эндпоинтов. Восстановление стабильного доступа к веб-сервисам.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-fe">FE</span>
+                                    <span class="task-text">Проектирование и начало верстки модуля «Управление компаниями и сотрудниками» (на уровне партнера).</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Разбор накопившихся багов и обращений техподдержки за июнь.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- WEEK 2 -->
+                    <div class="week" id="week-2">
+                        <div class="week-card">
+                            <div class="week-head">
+                                <span class="week-num-badge">WEEK 02</span>
+                                <div class="week-title">Тестирование 1С и разработка модулей</div>
+                                <span class="week-dates">07.07 — 13.07</span>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task">
+                                    <span class="task-tag tag-int">INT</span>
+                                    <span class="task-text">Тестирование обмена данными с 1С. Проверка корректности маппинга данных (заказы, цены, остатки, контрагенты). Фиксация результатов.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-fe">FE</span>
+                                    <span class="task-text">Завершение верстки и связка с бэкендом модуля «Компании и сотрудники».</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-fe">FE</span>
+                                    <span class="task-text">Создание верстки и логики модуля «Управление черновиками» (заказы, документы).</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Консультации пользователей, мелкие правки по UI.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- WEEK 3 -->
+                    <div class="week" id="week-3">
+                        <div class="week-card">
+                            <div class="week-head">
+                                <span class="week-num-badge">WEEK 03</span>
+                                <div class="week-title">Региональная специфика и внутреннее тестирование</div>
+                                <span class="week-dates">14.07 — 20.07</span>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task">
+                                    <span class="task-tag tag-fe">FE</span>
+                                    <span class="task-text">Реализация верстки и бизнес-логики «Региональной специфики» (адаптация интерфейса и процессов под разные регионы).</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-launch">LAUNCH</span>
+                                    <span class="task-text">Формирование списка дилеров Ростовского региона для тестовой группы. Сбор и валидация их учетных записей в 1С и ЛКД.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-qa">QA</span>
+                                    <span class="task-text">Проведение внутреннего регрессионного тестирования всех новых модулей (черновики, компании, регионы).</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Подготовка инструкция пользователя.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- WEEK 4 -->
+                    <div class="week" id="week-4">
+                        <div class="week-card">
+                            <div class="week-head">
+                                <span class="week-num-badge">WEEK 04</span>
+                                <div class="week-title">Запуск пилота в Ростове</div>
+                                <span class="week-dates">21.07 — 27.07</span>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task">
+                                    <span class="task-tag tag-launch">LAUNCH</span>
+                                    <span class="task-text">Инициация подключения тестовой группы Ростовского региона. Рассылка приглашений и доступов.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-launch">LAUNCH</span>
+                                    <span class="task-text">Проведение онлайн-демо/вебинара для тестовой группы. Организация «горячей линии» для пилотов.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-int">INT</span>
+                                    <span class="task-text">Пристальный мониторинг нагрузки и корректности обмена с 1С по новым пользователям из Ростова.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Оперативный hotfix багов, выявленных тестовой группой.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- WEEK 5 -->
+                    <div class="week" id="week-5">
+                        <div class="week-card">
+                            <div class="week-head">
+                                <span class="week-num-badge">WEEK 05</span>
+                                <div class="week-title">Анализ результатов и закрытие месяца</div>
+                                <span class="week-dates">28.07 — 31.07</span>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task">
+                                    <span class="task-tag tag-launch">LAUNCH</span>
+                                    <span class="task-text">Сбор обратной связи от тестовой группы Ростова. Формирование отчета по итогам пилота и плана по тиражированию на другие регионы.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Финальный багфиксинг, закрытие задач в трекере.</span>
+                                </li>
+                                <li class="task">
+                                    <span class="task-tag tag-ops">OPS</span>
+                                    <span class="task-text">Подготовка сводного отчета о проделанной работе за июль и планирование бэклога на август.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RISKS -->
+            <section class="section" id="risks">
+                <div class="section-head">
+                    <span class="section-num">03</span>
+                    <h2 class="section-title">Риски и зависимости</h2>
+                    <span class="section-desc">3 identified</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="risks-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 35%">Риск</th>
+                                <th style="width: 10%">Вер.</th>
+                                <th style="width: 10%">Влияние</th>
+                                <th style="width: 45%">Митигация</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><div class="risk-name">Недоступность ответственных за 1С для консультаций по интеграции</div></td>
+                                <td><span class="badge med">MED</span></td>
+                                <td><span class="badge high">HIGH</span></td>
+                                <td><div class="mitigation">Заранее забронировать время ключевых специалистов на 1-ю и 2-ю недели месяца</div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="risk-name">Низкая активность тестовой группы в Ростове</div></td>
+                                <td><span class="badge med">MED</span></td>
+                                <td><span class="badge med">MED</span></td>
+                                <td><div class="mitigation">Заручиться поддержкой РОП для мотивации дилеров участвовать в пилоте</div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="risk-name">Расхождение данных (остатки/цены) между 1С и ЛКД при высоких нагрузках</div></td>
+                                <td><span class="badge low">LOW</span></td>
+                                <td><span class="badge high">HIGH</span></td>
+                                <td><div class="mitigation">Внедрить механизмы логирования и алертов при рассинхроне данных</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DOD -->
+            <section class="section" id="dod">
+                <div class="section-head">
+                    <span class="section-num">04</span>
+                    <h2 class="section-title">Критерии успеха</h2>
+                    <span class="section-desc">Definition of Done</span>
+                </div>
+                <div class="dod-grid">
+                    <div class="dod-item">
+                        <div class="dod-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="dod-title">Стабильная интеграция с 1С</div>
+                            <div class="dod-desc">Обмен данными (заказы, цены, остатки, контрагенты) работает без критических ошибок, время отклика API в норме.</div>
+                        </div>
+                    </div>
+                    <div class="dod-item">
+                        <div class="dod-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="dod-title">Новый функционал в проде</div>
+                            <div class="dod-desc">Выкатаны и работают модули: Региональная специфика, Черновики, Компании и сотрудники.</div>
+                        </div>
+                    </div>
+                    <div class="dod-item">
+                        <div class="dod-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="dod-title">Успешный пилот в Ростове</div>
+                            <div class="dod-desc">Тестовая группа авторизована, провела тестовые операции и дала обратную связь.</div>
+                        </div>
+                    </div>
+                    <div class="dod-item">
+                        <div class="dod-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="dod-title">Операционная стабильность</div>
+                            <div class="dod-desc">SLA по обработке инцидентов соблюдается, бэклог критических багов не растет.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div>plan-2026-07 · v1.0 · last updated 29.06.2026</div>
+                <div class="footer-status">
+                    <span class="status-dot"></span>
+                    <span>plan approved</span>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        // Scroll spy для навигации
+        const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+        const sections = [];
+        navItems.forEach(item => {
+            const id = item.getAttribute('href').slice(1);
+            const el = document.getElementById(id);
+            if (el) sections.push({ el, link: item });
+        });
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+            let current = sections[0];
+            for (const s of sections) {
+                if (s.el.offsetTop <= scrollPos) current = s;
+            }
+            navItems.forEach(i => i.classList.remove('active'));
+            if (current) current.link.classList.add('active');
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        // Анимация прогресс-бара
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('progressFill').style.width = '100%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
